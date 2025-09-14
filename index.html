@@ -1,0 +1,80 @@
+<!doctype html><html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Field Notes — v2.6.1</title>
+<meta name=theme-color content="#0b1220">
+<link rel=manifest href=./manifest.webmanifest>
+<link rel=icon href=data:,>
+<link rel=stylesheet href=./styles.css>
+
+<header>
+  <h1>Field Notes — v2.6.1</h1>
+  <div id=miniCounter>Samples: 0 • Photos: 0</div>
+</header>
+
+<main>
+  <section class=card>
+    <div class=kv style="margin-bottom:12px">
+      <div>Project</div><input id=project placeholder="Project name">
+      <div>Location Note</div><input id=locNote placeholder="Short note for this location">
+    </div>
+
+    <div class=toolbar style="margin-bottom:8px">
+      <button id=btnNewLoc class=primary>New Location</button>
+      <button id=btnCloseLoc>Close Location</button>
+      <button id=btnGPS>Reacquire GPS</button>
+    </div>
+
+    <div class=note id=locInfo>No location yet.</div>
+
+    <div class=toolbar style="margin:12px 0 8px">
+      <button id=btnCamera class=primary>Open camera (full screen)</button>
+      <input type=file id=fileInput accept="image/*" capture=environment hidden multiple>
+    </div>
+
+    <div class=toolbar id=zoomRow style="display:none">
+      <label for=zoomRange>Zoom</label>
+      <input type=range id=zoomRange min=1 max=1 step=0.1 style="flex:1">
+      <span id=zoomVal class=note></span>
+    </div>
+
+    <div class=videoWrap><video id=video playsinline></video></div>
+    <canvas id=canvas></canvas>
+
+    <div class=toolbar style="margin-top:8px">
+      <button id=btnSnap class=primary disabled>📸 Snap</button>
+      <button id=btnNewSample>＋ New Sample</button>
+      <button id=btnNextSample>Next Sample</button>
+      <button id=btnClearAll>🗑 Clear All</button>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+
+    <div class=toolbar style="margin-top:8px">
+      <button id=btnSetDefault>Set Default Folder</button>
+      <button id=btnSaveDefault class=primary>Save to Default Folder</button>
+      <button id=btnSavePick>Save to Picked Folder</button>
+    </div>
+
+    <div class=toolbar style="margin-top:8px">
+      <button id=btnExportLocCSV>Export Location CSV</button>
+      <button id=btnExportZIP>Export Location ZIP</button>
+      <button id=btnExportJSON>Export Project JSON</button>
+    </div>
+
+    <div class=note id=status></div>
+  </section>
+</main>
+
+<div id=flash></div>
+<div id=toast></div>
+<div id=progress>
+  <div class=row>
+    <div class=label id=progLabel>Working…</div>
+    <div class=barWrap><div class=bar id=progBar></div></div>
+    <div class=pct id=progPct>0%</div>
+  </div>
+</div>
+
+<script type=module src=./app.js></script>
+</html>
